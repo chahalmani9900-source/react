@@ -1,0 +1,211 @@
+.gym-cards-grid-v2 {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+  gap: 24px;
+  margin-bottom: 28px;
+}
+
+.gym-card-wrapper {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+}
+
+.gym-card-v2 {
+  background: var(--bg-card);
+  border: 1px solid var(--border-color);
+  border-radius: 18px;
+  overflow: hidden;
+  box-shadow: var(--shadow-card);
+  transition: all 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.gym-card-v2:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 12px 36px rgba(124, 58, 237, 0.12), 0 4px 12px rgba(0, 0, 0, 0.06);
+}
+
+.gym-card-v2-accent {
+  height: 5px;
+  width: 100%;
+}
+
+.gym-card-v2-body {
+  padding: 20px 22px 18px;
+}
+
+.gym-card-v2-header {
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+  margin-bottom: 16px;
+}
+
+.gym-card-v2-icon {
+  width: 44px;
+  height: 44px;
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.gym-card-v2-name-block {
+  flex: 1;
+  min-width: 0;
+}
+
+.gym-card-v2-name {
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: var(--text-primary);
+  margin: 0 0 4px 0;
+  line-height: 1.2;
+}
+
+.gym-card-v2-rating {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 0.82rem;
+}
+
+.gym-rating-star {
+  color: #FBBF24;
+  font-size: 0.9rem;
+}
+
+.gym-rating-value {
+  font-weight: 700;
+  color: var(--text-primary);
+}
+
+.gym-rating-count {
+  color: var(--text-muted);
+  font-weight: 400;
+}
+
+.gym-card-v2-info-grid {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-bottom: 14px;
+  padding: 12px 14px;
+  background: var(--bg-input);
+  border-radius: 12px;
+}
+
+.gym-info-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 0.82rem;
+  color: var(--text-secondary);
+}
+
+.gym-info-icon {
+  color: var(--text-muted);
+  flex-shrink: 0;
+  opacity: 0.7;
+}
+
+.gym-info-text {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.gym-info-text.gym-price {
+  font-weight: 700;
+  color: var(--primary);
+}
+
+.gym-card-v2-facilities {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-bottom: 16px;
+}
+
+.facility-chip {
+  padding: 4px 10px;
+  border-radius: 100px;
+  font-size: 0.72rem;
+  font-weight: 600;
+  background: var(--bg-input);
+  color: var(--text-secondary);
+  border: 1px solid var(--border-color);
+  transition: all 0.2s ease;
+}
+
+.facility-chip:hover {
+  background: rgba(124, 58, 237, 0.06);
+  border-color: rgba(124, 58, 237, 0.2);
+  color: var(--primary);
+}
+
+.facility-chip-more {
+  background: rgba(124, 58, 237, 0.06);
+  color: var(--primary);
+  border-color: rgba(124, 58, 237, 0.15);
+  font-weight: 700;
+}
+
+.gym-card-v2-actions {
+  display: flex;
+  gap: 8px;
+}
+
+.gym-btn-view, .gym-btn-dir {
+  flex: 1;
+  font-size: 0.8rem !important;
+  padding: 8px 14px !important;
+  gap: 6px !important;
+  border-radius: 10px !important;
+}
+
+.gym-write-review-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 10px;
+  padding: 8px 16px;
+  border-radius: 10px;
+  font-size: 0.8rem;
+  font-weight: 600;
+  font-family: var(--font-body);
+  color: var(--primary);
+  background: rgba(124, 58, 237, 0.06);
+  border: 1px solid rgba(124, 58, 237, 0.15);
+  cursor: pointer;
+  transition: all 0.25s ease;
+  align-self: flex-start;
+}
+
+.gym-write-review-btn:hover {
+  background: rgba(124, 58, 237, 0.12);
+  border-color: rgba(124, 58, 237, 0.3);
+}
+
+.gym-user-reviews-block {
+  margin-top: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.gym-reviews-label {
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--text-secondary);
+  margin: 0;
+}
+
+@media (max-width: 640px) {
+  .gym-cards-grid-v2 {
+    grid-template-columns: 1fr;
+  }
+}
