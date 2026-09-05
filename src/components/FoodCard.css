@@ -1,0 +1,48 @@
+.food-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-md);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 16px 20px;
+  transition: all var(--transition-fast);
+}
+
+.food-card:hover {
+  border-color: var(--border-light);
+  background: var(--bg-card-hover);
+}
+
+.food-card-macros {
+  display: flex;
+  gap: 16px;
+  font-size: 0.82rem;
+}
+
+.food-card-info {
+  display: flex;
+  flex-direction: column;
+}
+
+.food-card-name {
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: var(--text-primary);
+  margin-bottom: 4px;
+}
+
+.food-card-serving {
+  font-size: 0.75rem;
+  color: var(--text-muted);
+}
+
+.macro-cal { color: #F472B6; font-weight: 700; }
+.macro-protein { color: #60A5FA; font-weight: 700; }
+.macro-carbs { color: #34D399; font-weight: 700; }
+.macro-fat { color: #FBBF24; font-weight: 700; }
+
+.food-card-actions {
+  display: flex;
+  gap: 8px;
+}
