@@ -1,0 +1,12 @@
+.review-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-md);
+  padding: 22px;
+  transition: all var(--transition-fast);
+}
+
+.review-card:hover {
+  border-color: var(--border-light);
+  background: var(--bg-card-hover);
+}
