@@ -1,0 +1,136 @@
+.photo-slider {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.photo-slide {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0;
+  transform: scale(1.05);
+  transition: opacity 1.5s ease, transform 7s ease-out;
+  will-change: opacity;
+}
+
+.photo-slide.is-active {
+  opacity: var(--hero-photo-opacity);
+  transform: scale(1);
+}
+
+.photo-slider-scrim {
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(
+      100deg,
+      var(--bg-page) 0%,
+      color-mix(in srgb, var(--bg-page) 82%, transparent) 34%,
+      color-mix(in srgb, var(--bg-page) 30%, transparent) 72%,
+      color-mix(in srgb, var(--bg-page) 55%, transparent) 100%
+    ),
+    var(--scrim);
+}
+
+.photo-slider-dots {
+  position: absolute;
+  bottom: 26px;
+  right: 32px;
+  display: flex;
+  gap: 8px;
+  pointer-events: auto;
+}
+
+.photo-slider-dot {
+  width: 26px;
+  height: 3px;
+  padding: 0;
+  border: none;
+  background: var(--border-strong);
+  cursor: pointer;
+  transition: background var(--transition-fast);
+}
+
+.photo-slider-dot:hover {
+  background: var(--primary-dark);
+}
+
+.photo-slider-dot.is-active {
+  background: var(--primary);
+}
+
+.photo-strip {
+  display: flex;
+  overflow: hidden;
+  mask-image: linear-gradient(to right, transparent 0%, #000 7%, #000 93%, transparent 100%);
+  -webkit-mask-image: linear-gradient(to right, transparent 0%, #000 7%, #000 93%, transparent 100%);
+}
+
+.photo-strip-track {
+  display: flex;
+  flex-shrink: 0;
+  animation: stripScroll 42s linear infinite;
+}
+
+.photo-strip-group {
+  display: flex;
+  flex-shrink: 0;
+}
+
+.photo-strip-item {
+  position: relative;
+  flex-shrink: 0;
+  width: clamp(240px, 27vw, 380px);
+  aspect-ratio: 4 / 3;
+  margin-inline: 6px;
+  overflow: hidden;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border-color);
+}
+
+.photo-strip-item img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  filter: grayscale(0.35) contrast(1.05);
+  transition: filter var(--transition-normal), transform var(--transition-normal);
+}
+
+.photo-strip-item:hover img {
+  filter: grayscale(0) contrast(1.05);
+  transform: scale(1.04);
+}
+
+.photo-strip-caption {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  padding: 26px 14px 11px;
+  font-family: var(--font-display);
+  font-size: 0.92rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--text-white);
+  background: linear-gradient(180deg, transparent, rgba(0, 0, 0, 0.82));
+}
+
+@keyframes stripScroll {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .photo-strip-track {
+    animation: none;
+  }
+  .photo-slide {
+    transition: opacity 0.01ms;
+  }
+}
