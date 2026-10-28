@@ -32,3 +32,34 @@ export function validateNumberRange(value, label, min, max = Infinity) {
 
   return "";
 }
+
+export function validateSignupForm({
+  name,
+  email,
+  password,
+  confirmPassword,
+  age,
+  height,
+  weight,
+}) {
+  const nameError = validateRequiredText(name, "Name", 3);
+  if (nameError) return nameError;
+
+  const emailError = validateRequiredText(email, "Email");
+  if (emailError) return emailError;
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.trim())) {
+    return "Please enter a valid email address.";
+  }
+
+  if (!password) return "Password is required.";
+  if (password.length < 6) return "Password must be at least 6 characters.";
+  if (password !== confirmPassword) return "Passwords do not match.";
+
+  const ageError = validateNumberRange(age, "Age", 10, 100);
+  if (ageError) return ageError;
+
+  const heightError = validateNumberRange(height, "Height", 50, 250);
+  if (heightError) return heightError;
+
+  return validateNumberRange(weight, "Weight", 20, 300);
+}
