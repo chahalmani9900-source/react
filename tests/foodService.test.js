@@ -35,3 +35,15 @@ test("food search returns food details", async () => {
 test("short search returns an empty list", async () => {
   assert.deepEqual(await searchFoodsOnline(" "), []);
 });
+
+// Test 3: An unsuccessful API response creates an error.
+test("API error is handled", async () => {
+  const oldFetch = globalThis.fetch;
+  globalThis.fetch = async () => ({ ok: false });
+
+  try {
+    await assert.rejects(searchFoodsOnline("oats"));
+  } finally {
+    globalThis.fetch = oldFetch;
+  }
+});
