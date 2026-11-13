@@ -4,6 +4,7 @@ import Modal from "../components/Modal.jsx";
 import StatCard from "../components/StatCard.jsx";
 import Button from "../components/Button.jsx";
 import Card from "../components/Card.jsx";
+import { validateNumberRange } from "./formvalidation.js";
 import { getExercises } from "../services/workoutService.js";
 import { getWorkouts, addWorkout, removeWorkout, updateWorkout } from "../utils/storage.js";
 import "./Workout.css";
@@ -52,6 +53,26 @@ function Workout({ showToast }) {
 
     const exercise = exercises.find((ex) => ex.id === Number(selectedExercise));
     if (!exercise) return;
+
+    const setsError = validateNumberRange(sets, "Sets", 1, 20);
+    if (setsError) {
+      showToast(setsError, "error");
+      return;
+    }
+
+    const repsOrDuration = exercise.isDuration ? duration : reps;
+    const repsOrDurationLabel = exercise.isDuration ? "Duration" : "Reps";
+    const repsOrDurationError = validateNumberRange(repsOrDuration, repsOrDurationLabel, 1, 200);
+    if (repsOrDurationError) {
+      showToast(repsOrDurationError, "error");
+      return;
+    }
+
+    const weightError = validateNumberRange(weight, "Weight", 0, 500);
+    if (weightError) {
+      showToast(weightError, "error");
+      return;
+    }
 
     const caloriesBurned = exercise.isDuration
       ? Math.round(exercise.caloriesPerSet * (duration / 30))
