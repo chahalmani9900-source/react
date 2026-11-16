@@ -5,13 +5,15 @@ import StatCard from "../components/StatCard.jsx";
 import Button from "../components/Button.jsx";
 import Card from "../components/Card.jsx";
 import { validateNumberRange } from "./formvalidation.js";
+import { useToast } from "../store/useToast.js";
 import { getExercises } from "../services/workoutService.js";
 import { getWorkouts, addWorkout, removeWorkout, updateWorkout } from "../utils/storage.js";
 import "./Workout.css";
 import "../components/Input.css";
 import "../components/Button.css";
 
-function Workout({ showToast }) {
+function Workout() {
+  const showToast = useToast();
   const [exercises, setExercises] = useState([]);
   const [workoutLog, setWorkoutLog] = useState([]);
   const [showModal, setShowModal] = useState(false);
