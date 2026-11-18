@@ -1,11 +1,13 @@
 import React, { useState } from "react";
+import { useAppContext } from "../context/contextApi.jsx";
 import { dietPlans, goalOptions, dietTypeOptions } from "../data/dietPlans.js";
 import "./Diet.css";
 import "../components/Card.css";
 import "../components/Button.css";
 import "../components/Input.css";
 
-function Diet({ user }) {
+function Diet() {
+  const { user } = useAppContext();
   const [selectedGoal, setSelectedGoal] = useState(user?.goal || "general-fitness");
   const [selectedType, setSelectedType] = useState("vegetarian");
 
