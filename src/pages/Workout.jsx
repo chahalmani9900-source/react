@@ -4,6 +4,7 @@ import Modal from "../components/Modal.jsx";
 import StatCard from "../components/StatCard.jsx";
 import Button from "../components/Button.jsx";
 import Card from "../components/Card.jsx";
+import { useAppContext } from "../context/contextApi.jsx";
 import { validateNumberRange } from "./formvalidation.js";
 import { useToast } from "../store/useToast.js";
 import { getExercises } from "../services/workoutService.js";
