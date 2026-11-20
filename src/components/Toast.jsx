@@ -1,4 +1,6 @@
 import React, { useEffect } from "react";
+import { useDispatch, useSelector } from "react-redux";
+import { toastRemoved } from "../store/notificationsSlice.js";
 import "./Toast.css";
 
 function Toast({ message, type = "success", onClose }) {
@@ -24,7 +26,9 @@ function Toast({ message, type = "success", onClose }) {
   );
 }
 
-function ToastContainer({ toasts, onRemove }) {
+function ToastContainer() {
+  const toasts = useSelector((state) => state.notifications);
+  const dispatch = useDispatch();
   if (toasts.length === 0) return null;
 
   return (
@@ -34,7 +38,7 @@ function ToastContainer({ toasts, onRemove }) {
           key={t.id}
           message={t.message}
           type={t.type}
-          onClose={() => onRemove(t.id)}
+          onClose={() => dispatch(toastRemoved(t.id))}
         />
       ))}
     </div>
