@@ -1,11 +1,15 @@
 import React, { useState } from "react";
+import { useAppContext } from "../context/contextApi.jsx";
+import { useToast } from "../store/useToast.js";
 import { calculateBMI, getBMICategory, getBMIScale } from "../utils/bmi.js";
 import "./BMI.css";
 import "../components/Card.css";
 import "../components/Button.css";
 import "../components/Input.css";
 
-function BMI({ user, showToast }) {
+function BMI() {
+  const { user } = useAppContext();
+  const showToast = useToast();
   const [height, setHeight] = useState(user?.height || "");
   const [weight, setWeight] = useState(user?.weight || "");
   const [bmiValue, setBmiValue] = useState(null);
