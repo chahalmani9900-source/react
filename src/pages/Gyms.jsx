@@ -2,6 +2,8 @@ import React, { useState, useEffect } from "react";
 import GymCard from "../components/GymCard.jsx";
 import ReviewCard from "../components/ReviewCard.jsx";
 import Modal from "../components/Modal.jsx";
+import { useAppContext } from "../context/contextApi.jsx";
+import { useToast } from "../store/useToast.js";
 import { getGyms } from "../services/gymService.js";
 import { saveFeedback, getFeedback } from "../utils/storage.js";
 import "./Gyms.css";
@@ -9,7 +11,9 @@ import "../components/Card.css";
 import "../components/Button.css";
 import "../components/Input.css";
 
-function Gyms({ user, showToast }) {
+function Gyms() {
+  const { user } = useAppContext();
+  const showToast = useToast();
   const [gyms, setGyms] = useState([]);
   const [selectedGym, setSelectedGym] = useState(null);
   const [showDetailModal, setShowDetailModal] = useState(false);
