@@ -1,5 +1,6 @@
 import React, { useState } from "react";
 import { useAppContext } from "../context/contextApi.jsx";
+import { validateNumberRange } from "./formvalidation.js";
 import { useToast } from "../store/useToast.js";
 import { calculateBMI, getBMICategory, getBMIScale } from "../utils/bmi.js";
 import "./BMI.css";
@@ -18,12 +19,14 @@ function BMI() {
   function handleCalculate(e) {
     e.preventDefault();
 
-    if (!height || height <= 0) {
-      showToast("Height must be greater than 0", "error");
+    const heightError = validateNumberRange(height, "Height", 50, 250);
+    if (heightError) {
+      showToast(heightError, "error");
       return;
     }
-    if (!weight || weight <= 0) {
-      showToast("Weight must be greater than 0", "error");
+    const weightError = validateNumberRange(weight, "Weight", 20, 300);
+    if (weightError) {
+      showToast(weightError, "error");
       return;
     }
 
@@ -55,25 +58,31 @@ function BMI() {
           <h3 style={{ marginBottom: "20px" }}>Enter Your Details</h3>
           <form onSubmit={handleCalculate} style={{ display: "flex", flexDirection: "column", gap: "16px" }}>
             <div className="form-group">
-              <label>Height (cm)</label>
+              <label htmlFor="bmi-height">Height (cm)</label>
               <input
+                id="bmi-height"
+                name="height"
                 type="number"
                 value={height}
                 onChange={(e) => setHeight(e.target.value)}
                 placeholder="e.g., 175"
                 min="50"
                 max="250"
+                required
               />
             </div>
             <div className="form-group">
-              <label>Weight (kg)</label>
+              <label htmlFor="bmi-weight">Weight (kg)</label>
               <input
+                id="bmi-weight"
+                name="weight"
                 type="number"
                 value={weight}
                 onChange={(e) => setWeight(e.target.value)}
                 placeholder="e.g., 70"
                 min="20"
                 max="300"
+                required
               />
             </div>
             <button className="btn btn-primary btn-full" type="submit">
