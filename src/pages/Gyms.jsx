@@ -3,6 +3,7 @@ import GymCard from "../components/GymCard.jsx";
 import ReviewCard from "../components/ReviewCard.jsx";
 import Modal from "../components/Modal.jsx";
 import { useAppContext } from "../context/contextApi.jsx";
+import { validateRequiredText } from "./formvalidation.js";
 import { useToast } from "../store/useToast.js";
 import { getGyms } from "../services/gymService.js";
 import { saveFeedback, getFeedback } from "../utils/storage.js";
@@ -48,8 +49,9 @@ function Gyms() {
   }
 
   function handleSubmitReview() {
-    if (!comment.trim()) {
-      showToast("Please add a comment", "error");
+    const commentError = validateRequiredText(comment, "Comment", 3);
+    if (commentError) {
+      showToast(commentError, "error");
       return;
     }
 
