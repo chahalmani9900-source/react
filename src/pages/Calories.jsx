@@ -1,7 +1,10 @@
 import React, { useState, useEffect } from "react";
 import FoodCard from "../components/FoodCard.jsx";
 import Modal from "../components/Modal.jsx";
-import { searchFoods } from "../services/foodService.js";
+import { useAppContext } from "../context/contextApi.jsx";
+import { validateNumberRange } from "./formvalidation.js";
+import { useToast } from "../store/useToast.js";
+import { searchFoods, searchFoodsOnline } from "../services/foodService.js";
 import { getFoodLog, addFoodEntry, removeFoodEntry } from "../utils/storage.js";
 import { mealCategories } from "../data/foods.js";
 import "./Calories.css";
@@ -9,7 +12,9 @@ import "../components/Card.css";
 import "../components/Button.css";
 import "../components/Input.css";
 
-function Calories({ user, showToast }) {
+function Calories() {
+  const { user } = useAppContext();
+  const showToast = useToast();
   const [foodLog, setFoodLogState] = useState([]);
   const [searchQuery, setSearchQuery] = useState("");
   const [searchResults, setSearchResults] = useState([]);
@@ -28,15 +33,27 @@ function Calories({ user, showToast }) {
 
   useEffect(() => {
     async function doSearch() {
-      const results = await searchFoods(searchQuery);
-      setSearchResults(results);
+      const query = searchQuery.trim();
+      const localFoods = await searchFoods(query);
+      if (query && localFoods.length === 0) {
+        const onlineFoods = await searchFoodsOnline(query);
+        setSearchResults(onlineFoods);
+        return;
+      }
+      setSearchResults(localFoods);
     }
     doSearch();
   }, [searchQuery]);
 
   function handleAddFood() {
-    if (!selectedFood || quantity <= 0) {
-      showToast("Please select a food and enter a valid quantity", "error");
+    if (!selectedFood) {
+      showToast("Please select a food first.", "error");
+      return;
+    }
+
+    const quantityError = validateNumberRange(quantity, "Quantity", 0.5, 10);
+    if (quantityError) {
+      showToast(quantityError, "error");
       return;
     }
 
