@@ -1,12 +1,16 @@
 import React, { useState, useEffect } from "react";
 import { getProteinProducts, getCreatineProducts, getSupplementInfo } from "../services/supplementService.js";
+import { useAppContext } from "../context/contextApi.jsx";
+import { useToast } from "../store/useToast.js";
 import { calculateProteinNeeds, assessProteinIntake, getProteinRanges } from "../utils/protein.js";
 import "./Supplements.css";
 import "../components/Card.css";
 import "../components/Button.css";
 import "../components/Input.css";
 
-function Supplements({ user, showToast }) {
+function Supplements() {
+  const { user } = useAppContext();
+  const showToast = useToast();
   const [activeTab, setActiveTab] = useState("protein-calc");
   const [proteinProducts, setProteinProducts] = useState([]);
   const [creatineProducts, setCreatineProducts] = useState([]);
