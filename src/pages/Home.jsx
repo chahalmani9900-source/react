@@ -1,5 +1,6 @@
 import React from "react";
 import healthHiveLogo from "../assets/healthhive-logo.jpg";
+import { useAppContext } from "../context/contextApi.jsx";
 import PhotoSlider, { PhotoStrip } from "../components/PhotoSlider.jsx";
 import "./Home.css";
 import {
@@ -90,7 +91,8 @@ const tickerItems = [
   "Gyms",
 ];
 
-function Home({ onGetStarted, onLogin, theme, toggleTheme }) {
+function Home({ onGetStarted, onLogin }) {
+  const { theme, toggleTheme } = useAppContext();
   function scrollToId(id) {
     const el = document.getElementById(id);
     if (el) el.scrollIntoView({ behavior: "smooth", block: "start" });
