@@ -32,17 +32,39 @@ function Calories() {
   }
 
   useEffect(() => {
-    async function doSearch() {
+    // Wait 300ms after typing before searching (debouncing).
+    const controller = new AbortController();
+
+    const timer = setTimeout(async () => {
       const query = searchQuery.trim();
-      const localFoods = await searchFoods(query);
-      if (query && localFoods.length === 0) {
-        const onlineFoods = await searchFoodsOnline(query);
-        setSearchResults(onlineFoods);
+      if (query === "") {
+        setSearchResults(await searchFoods(""));
         return;
       }
-      setSearchResults(localFoods);
-    }
-    doSearch();
+
+      try {
+        // First search our own food list. Use the API only if nothing matches.
+        const localFoods = await searchFoods(query);
+        let results = localFoods;
+
+        if (localFoods.length === 0) {
+          results = await searchFoodsOnline(query, { signal: controller.signal });
+        }
+
+        setSearchResults(results);
+      } catch (error) {
+        // An old request is cancelled when the user types a new search.
+        if (error.name === "AbortError") return;
+
+        setSearchResults([]);
+      }
+    }, 300);
+
+    // Clear the timer and cancel the previous request when search text changes.
+    return () => {
+      clearTimeout(timer);
+      controller.abort();
+    };
   }, [searchQuery]);
 
   function handleAddFood() {
