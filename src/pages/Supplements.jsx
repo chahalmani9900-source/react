@@ -1,6 +1,7 @@
 import React, { useState, useEffect } from "react";
 import { getProteinProducts, getCreatineProducts, getSupplementInfo } from "../services/supplementService.js";
 import { useAppContext } from "../context/contextApi.jsx";
+import { validateNumberRange } from "./formvalidation.js";
 import { useToast } from "../store/useToast.js";
 import { calculateProteinNeeds, assessProteinIntake, getProteinRanges } from "../utils/protein.js";
 import "./Supplements.css";
@@ -37,10 +38,20 @@ function Supplements() {
   }, []);
 
   function handleProteinCalc() {
-    if (!calcWeight || calcWeight <= 0) {
-      showToast("Please enter a valid weight", "error");
+    const weightError = validateNumberRange(calcWeight, "Weight", 20);
+    if (weightError) {
+      showToast(weightError, "error");
       return;
     }
+
+    if (currentProtein !== "") {
+      const proteinError = validateNumberRange(currentProtein, "Protein intake", 0);
+      if (proteinError) {
+        showToast(proteinError, "error");
+        return;
+      }
+    }
+
     const needs = calculateProteinNeeds(Number(calcWeight), calcGoal);
     let assessment = null;
     if (currentProtein) {
