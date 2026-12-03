@@ -11,6 +11,8 @@ import {
   Cell,
 } from "recharts";
 import ProgressBar from "../components/ProgressBar.jsx";
+import { useAppContext } from "../context/contextApi.jsx";
+import { useToast } from "../store/useToast.js";
 import { getFoodLog, getTodayWorkouts, getWaterIntake, setWaterIntake } from "../utils/storage.js";
 import { calculateBMI } from "../utils/bmi.js";
 import { calculateDailyCalories, calculateMacros } from "../utils/calories.js";
@@ -19,7 +21,9 @@ import "../components/Card.css";
 import "../components/Button.css";
 import "../components/Input.css";
 
-function Dashboard({ user, onNavigate, showToast }) {
+function Dashboard({ onNavigate }) {
+  const { user } = useAppContext();
+  const showToast = useToast();
   const [foodLog, setFoodLogState] = useState([]);
   const [workouts, setWorkouts] = useState([]);
   const [water, setWater] = useState(0);
