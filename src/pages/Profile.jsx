@@ -1,5 +1,6 @@
 import React, { useState } from "react";
-import { updateUser } from "../utils/storage.js";
+import { useAppContext } from "../context/contextApi.jsx";
+import { useToast } from "../store/useToast.js";
 import { calculateBMI, getBMICategory } from "../utils/bmi.js";
 import { calculateDailyCalories, calculateMacros } from "../utils/calories.js";
 import { calculateProteinNeeds } from "../utils/protein.js";
@@ -8,7 +9,9 @@ import "../components/Card.css";
 import "../components/Button.css";
 import "../components/Input.css";
 
-function Profile({ user, onUpdateUser, showToast }) {
+function Profile() {
+  const { user, updateUserData } = useAppContext();
+  const showToast = useToast();
   const [isEditing, setIsEditing] = useState(false);
   const [name, setName] = useState(user?.name || "");
   const [age, setAge] = useState(user?.age || "");
@@ -45,9 +48,8 @@ function Profile({ user, onUpdateUser, showToast }) {
       goal,
     };
 
-    const updatedUser = updateUser(updates);
+    const updatedUser = updateUserData(updates);
     if (updatedUser) {
-      onUpdateUser(updatedUser);
       setIsEditing(false);
       showToast("Profile updated! ✅", "success");
     }
