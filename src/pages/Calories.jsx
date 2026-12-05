@@ -18,6 +18,8 @@ function Calories() {
   const [foodLog, setFoodLogState] = useState([]);
   const [searchQuery, setSearchQuery] = useState("");
   const [searchResults, setSearchResults] = useState([]);
+  const [searchStatus, setSearchStatus] = useState("idle");
+  const [searchError, setSearchError] = useState("");
   const [selectedMeal, setSelectedMeal] = useState("Breakfast");
   const [showAddModal, setShowAddModal] = useState(false);
   const [selectedFood, setSelectedFood] = useState(null);
@@ -37,10 +39,15 @@ function Calories() {
 
     const timer = setTimeout(async () => {
       const query = searchQuery.trim();
+      setSearchError("");
+
       if (query === "") {
         setSearchResults(await searchFoods(""));
+        setSearchStatus("idle");
         return;
       }
+
+      setSearchStatus("loading");
 
       try {
         // First search our own food list. Use the API only if nothing matches.
@@ -52,11 +59,14 @@ function Calories() {
         }
 
         setSearchResults(results);
+        setSearchStatus(results.length > 0 ? "success" : "empty");
       } catch (error) {
         // An old request is cancelled when the user types a new search.
         if (error.name === "AbortError") return;
 
         setSearchResults([]);
+        setSearchError("Online food search is temporarily unavailable. Please try again.");
+        setSearchStatus("error");
       }
     }, 300);
 
@@ -175,6 +185,9 @@ function Calories() {
           ))}
         </div>
 
+        {searchStatus === "loading" && <p role="status" style={{ fontSize: "0.85rem", color: "var(--text-muted)", padding: "8px 0" }}>Searching foods...</p>}
+        {searchStatus === "error" && <p role="alert" style={{ fontSize: "0.85rem", color: "var(--text-muted)", padding: "8px 0" }}>{searchError}</p>}
+        {searchStatus === "empty" && <p style={{ fontSize: "0.85rem", color: "var(--text-muted)", padding: "8px 0" }}>No matching foods found. Try another search.</p>}
         <div className="food-list" style={{ maxHeight: "300px", overflowY: "auto" }}>
           {searchResults.map((food) => (
             <FoodCard
