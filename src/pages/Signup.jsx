@@ -1,9 +1,13 @@
 import React, { useState } from "react";
 import healthHiveLogo from "../assets/healthhive-logo.jpg";
 import { registerUser } from "../utils/storage.js";
+import { useAppContext } from "../context/contextApi.jsx";
+import { useToast } from "../store/useToast.js";
 import "./Signup.css";
 
-function Signup({ onSignup, onSwitchToLogin, onBack, showToast }) {
+function Signup({ onSwitchToLogin, onBack }) {
+  const { login } = useAppContext();
+  const showToast = useToast();
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
@@ -44,7 +48,7 @@ function Signup({ onSignup, onSwitchToLogin, onBack, showToast }) {
 
     if (success) {
       showToast("Account created successfully! 🎉", "success");
-      onSignup(user);
+      login(user);
     } else {
       setError("An account with this email already exists");
       showToast("Email already registered", "error");
