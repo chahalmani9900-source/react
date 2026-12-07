@@ -1,9 +1,13 @@
 import React, { useState } from "react";
 import healthHiveLogo from "../assets/healthhive-logo.jpg";
 import { validateLogin } from "../utils/storage.js";
+import { useAppContext } from "../context/contextApi.jsx";
+import { useToast } from "../store/useToast.js";
 import "./Login.css";
 
-function Login({ onLogin, onSwitchToSignup, onBack, showToast }) {
+function Login({ onSwitchToSignup, onBack }) {
+  const { login } = useAppContext();
+  const showToast = useToast();
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [error, setError] = useState("");
@@ -25,7 +29,7 @@ function Login({ onLogin, onSwitchToSignup, onBack, showToast }) {
 
     if (user) {
       showToast("Login successful! Welcome back 👋", "success");
-      onLogin(user);
+      login(user);
     } else {
       setError("Invalid email or password");
       showToast("Invalid email or password", "error");
@@ -55,21 +59,29 @@ function Login({ onLogin, onSwitchToSignup, onBack, showToast }) {
 
         <form className="auth-form" onSubmit={handleSubmit}>
           <div className="form-group">
-            <label>Email</label>
+            <label htmlFor="login-email">Email</label>
             <input
+              id="login-email"
+              name="email"
               type="email"
               value={email}
               onChange={(e) => setEmail(e.target.value)}
               placeholder="Enter your email"
+              autoComplete="email"
+              required
             />
           </div>
           <div className="form-group">
-            <label>Password</label>
+            <label htmlFor="login-password">Password</label>
             <input
+              id="login-password"
+              name="password"
               type="password"
               value={password}
               onChange={(e) => setPassword(e.target.value)}
               placeholder="Enter your password"
+              autoComplete="current-password"
+              required
             />
           </div>
           <button className="btn btn-primary btn-full" type="submit">
@@ -92,7 +104,7 @@ function Login({ onLogin, onSwitchToSignup, onBack, showToast }) {
         </div>
 
         <p className="auth-note">
-          ⚠️ This is a demo. Passwords are stored in LocalStorage (not secure for production).
+        
         </p>
       </div>
     </div>
