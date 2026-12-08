@@ -1,5 +1,6 @@
 import React, { useState } from "react";
 import { useAppContext } from "../context/contextApi.jsx";
+import { validateNumberRange, validateRequiredText } from "./formvalidation.js";
 import { useToast } from "../store/useToast.js";
 import { calculateBMI, getBMICategory } from "../utils/bmi.js";
 import { calculateDailyCalories, calculateMacros } from "../utils/calories.js";
@@ -35,9 +36,17 @@ function Profile() {
   const initial = user?.name ? user.name.charAt(0).toUpperCase() : "U";
 
   function handleSave() {
-    if (!name.trim()) { showToast("Name is required", "error"); return; }
-    if (!height || height <= 0) { showToast("Height must be greater than 0", "error"); return; }
-    if (!weight || weight <= 0) { showToast("Weight must be greater than 0", "error"); return; }
+    const nameError = validateRequiredText(name, "Name", 3);
+    if (nameError) { showToast(nameError, "error"); return; }
+
+    const ageError = validateNumberRange(age, "Age", 10, 100);
+    if (ageError) { showToast(ageError, "error"); return; }
+
+    const heightError = validateNumberRange(height, "Height", 50, 250);
+    if (heightError) { showToast(heightError, "error"); return; }
+
+    const weightError = validateNumberRange(weight, "Weight", 20, 300);
+    if (weightError) { showToast(weightError, "error"); return; }
 
     const updates = {
       name: name.trim(),
@@ -125,36 +134,36 @@ function Profile() {
           {isEditing ? (
             <div className="profile-form">
               <div className="form-group">
-                <label>Full Name</label>
-                <input type="text" value={name} onChange={(e) => setName(e.target.value)} />
+                <label htmlFor="profile-name">Full Name</label>
+                <input id="profile-name" name="name" type="text" value={name} onChange={(e) => setName(e.target.value)} required minLength={3} />
               </div>
               <div className="form-group">
-                <label>Email</label>
-                <input type="email" value={user.email} disabled style={{ opacity: 0.5 }} />
+                <label htmlFor="profile-email">Email</label>
+                <input id="profile-email" name="email" type="email" value={user.email} disabled style={{ opacity: 0.5 }} />
               </div>
               <div className="form-group">
-                <label>Age</label>
-                <input type="number" value={age} onChange={(e) => setAge(e.target.value)} min="10" max="100" />
+                <label htmlFor="profile-age">Age</label>
+                <input id="profile-age" name="age" type="number" value={age} onChange={(e) => setAge(e.target.value)} min="10" max="100" required />
               </div>
               <div className="form-group">
-                <label>Gender</label>
-                <select value={gender} onChange={(e) => setGender(e.target.value)}>
+                <label htmlFor="profile-gender">Gender</label>
+                <select id="profile-gender" name="gender" value={gender} onChange={(e) => setGender(e.target.value)}>
                   <option value="male">Male</option>
                   <option value="female">Female</option>
                   <option value="other">Other</option>
                 </select>
               </div>
               <div className="form-group">
-                <label>Height (cm)</label>
-                <input type="number" value={height} onChange={(e) => setHeight(e.target.value)} min="50" max="250" />
+                <label htmlFor="profile-height">Height (cm)</label>
+                <input id="profile-height" name="height" type="number" value={height} onChange={(e) => setHeight(e.target.value)} min="50" max="250" required />
               </div>
               <div className="form-group">
-                <label>Weight (kg)</label>
-                <input type="number" value={weight} onChange={(e) => setWeight(e.target.value)} min="20" max="300" />
+                <label htmlFor="profile-weight">Weight (kg)</label>
+                <input id="profile-weight" name="weight" type="number" value={weight} onChange={(e) => setWeight(e.target.value)} min="20" max="300" required />
               </div>
               <div className="form-group" style={{ gridColumn: "1 / -1" }}>
-                <label>Fitness Goal</label>
-                <select value={goal} onChange={(e) => setGoal(e.target.value)}>
+                <label htmlFor="profile-goal">Fitness Goal</label>
+                <select id="profile-goal" name="goal" value={goal} onChange={(e) => setGoal(e.target.value)}>
                   <option value="general-fitness">General Fitness</option>
                   <option value="weight-loss">Weight Loss</option>
                   <option value="muscle-gain">Muscle Gain</option>
