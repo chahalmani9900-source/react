@@ -21,3 +21,12 @@
 - Success: matching foods are displayed.
 - Empty: we show “No matching foods found” if there are no results.
 - Error: we show a message if the API request fails.
+
+## 5. Input Validation
+- Before signup or adding food, we check that required values are entered and numbers are within the allowed range.
+- This prevents invalid data from being submitted.
+
+## 6. Unit Testing
+- We use Node.js's built-in test runner (`node:test`) and `assert`.
+- There are five tests covering API results, short searches, API errors, input validation and signup validation.
+- Run them using `npm test`.
