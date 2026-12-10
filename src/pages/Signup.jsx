@@ -2,6 +2,7 @@ import React, { useState } from "react";
 import healthHiveLogo from "../assets/healthhive-logo.jpg";
 import { registerUser } from "../utils/storage.js";
 import { useAppContext } from "../context/contextApi.jsx";
+import { validateSignupForm } from "./formvalidation.js";
 import { useToast } from "../store/useToast.js";
 import "./Signup.css";
 
@@ -23,14 +24,20 @@ function Signup({ onSwitchToLogin, onBack }) {
     e.preventDefault();
     setError("");
 
-    if (!name.trim()) { setError("Name is required"); return; }
-    if (!email.trim()) { setError("Email is required"); return; }
-    if (!password) { setError("Password is required"); return; }
-    if (password.length < 6) { setError("Password must be at least 6 characters"); return; }
-    if (password !== confirmPassword) { setError("Passwords do not match"); return; }
-    if (!age || age <= 0) { setError("Please enter a valid age"); return; }
-    if (!height || height <= 0) { setError("Height must be greater than 0"); return; }
-    if (!weight || weight <= 0) { setError("Weight must be greater than 0"); return; }
+    const validationError = validateSignupForm({
+      name,
+      email,
+      password,
+      confirmPassword,
+      age,
+      height,
+      weight,
+    });
+
+    if (validationError) {
+      setError(validationError);
+      return;
+    }
 
     const user = {
       name: name.trim(),
