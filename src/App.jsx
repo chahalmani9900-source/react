@@ -1,9 +1,8 @@
 import React, { useState, useEffect } from "react";
+import { Navigate, Route, Routes, useLocation, useNavigate } from "react-router";
 import "./style.css";
 import healthHiveLogo from "./assets/healthhive-logo.jpg";
 
-import Navbar from "./components/Navbar.jsx";
-import Sidebar from "./components/Sidebar.jsx";
 import { ToastContainer } from "./components/Toast.jsx";
 
 import Home from "./pages/Home.jsx";
@@ -18,30 +17,20 @@ import Gyms from "./pages/Gyms.jsx";
 import Supplements from "./pages/Supplements.jsx";
 import Profile from "./pages/Profile.jsx";
 
-import { getUser, saveUser, logout as logoutUser } from "./utils/storage.js";
+import { useAppContext } from "./context/contextApi.jsx";
+import { useToast } from "./store/useToast.js";
 
 function App() {
-  const [authScreen, setAuthScreen] = useState("home");
-  const [user, setUser] = useState(null);
-  const [activePage, setActivePage] = useState("dashboard");
-  const [sidebarOpen, setSidebarOpen] = useState(false);
-  const [toasts, setToasts] = useState([]);
-  const [theme, setTheme] = useState(() => {
-    return localStorage.getItem("healthhive-theme") || "dark";
-  });
+  const {
+    user,
+    theme,
+    toggleTheme,
+    logout,
+  } = useAppContext();
+  const showToast = useToast();
+  const navigate = useNavigate();
+  const location = useLocation();
   const [scrolled, setScrolled] = useState(false);
-
-  useEffect(() => {
-    const savedUser = getUser();
-    if (savedUser) {
-      setUser(savedUser);
-    }
-  }, []);
-
-  useEffect(() => {
-    document.documentElement.setAttribute("data-theme", theme);
-    localStorage.setItem("healthhive-theme", theme);
-  }, [theme]);
 
   useEffect(() => {
     function handleScroll() {
@@ -51,73 +40,54 @@ function App() {
     return () => window.removeEventListener("scroll", handleScroll);
   }, []);
 
-  function toggleTheme() {
-    setTheme((prev) => (prev === "light" ? "dark" : "light"));
-  }
-
-  function showToast(message, type = "success") {
-    const newToast = { id: Date.now(), message, type };
-    setToasts((prev) => [...prev, newToast]);
-  }
-
-  function removeToast(id) {
-    setToasts((prev) => prev.filter((t) => t.id !== id));
-  }
-
-  function handleLogin(userData) {
-    setUser(userData);
-    saveUser(userData);
-    setActivePage("dashboard");
-  }
-
-  function handleSignup(userData) {
-    setUser(userData);
-    saveUser(userData);
-    setActivePage("dashboard");
-  }
-
   function handleLogout() {
-    logoutUser();
-    setUser(null);
-    setAuthScreen("home");
-    setActivePage("dashboard");
+    logout();
+    navigate("/", { replace: true });
     showToast("Logged out successfully! 👋", "info");
-  }
-
-  function handleUpdateUser(updatedUser) {
-    setUser(updatedUser);
   }
 
   if (!user) {
     return (
       <>
-        {authScreen === "home" && (
-          <Home
-            onGetStarted={() => setAuthScreen("signup")}
-            onLogin={() => setAuthScreen("login")}
-            theme={theme}
-            toggleTheme={toggleTheme}
+        <Routes>
+          <Route
+            path="/"
+            element={
+              <Home
+                onGetStarted={() => navigate("/signup")}
+                onLogin={() => navigate("/login")}
+              />
+            }
           />
-        )}
-        {authScreen === "login" && (
-          <Login
-            onLogin={handleLogin}
-            onSwitchToSignup={() => setAuthScreen("signup")}
-            onBack={() => setAuthScreen("home")}
-            showToast={showToast}
+          <Route
+            path="/login"
+            element={
+              <Login
+                onSwitchToSignup={() => navigate("/signup")}
+                onBack={() => navigate("/")}
+              />
+            }
           />
-        )}
-        {authScreen === "signup" && (
-          <Signup
-            onSignup={handleSignup}
-            onSwitchToLogin={() => setAuthScreen("login")}
-            onBack={() => setAuthScreen("home")}
-            showToast={showToast}
+          <Route
+            path="/signup"
+            element={
+              <Signup
+                onSwitchToLogin={() => navigate("/login")}
+                onBack={() => navigate("/")}
+              />
+            }
           />
-        )}
-        <ToastContainer toasts={toasts} onRemove={removeToast} />
+          <Route path="*" element={<Navigate to="/" replace />} />
+        </Routes>
+        <ToastContainer />
       </>
     );
+  }
+
+  const activePage = location.pathname.replace(/^\/+/, "") || "dashboard";
+
+  if (activePage === "login" || activePage === "signup") {
+    return <Navigate to="/dashboard" replace />;
   }
 
   return (
@@ -125,7 +95,7 @@ function App() {
       <div className="app-container">
         <header className={`app-header ${scrolled ? "scrolled" : ""}`}>
           <div className="header-container">
-            <div className="header-logo-section" onClick={() => setActivePage("dashboard")}>
+            <div className="header-logo-section" onClick={() => navigate("/dashboard")}>
               <img src={healthHiveLogo} alt="HealthHive Logo" className="header-logo-img" />
               <span className="header-logo-text">HealthHive</span>
             </div>
@@ -139,6 +109,15 @@ function App() {
                     <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
                       <path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/>
                       <polyline points="9 22 9 12 15 12 15 22"/>
+                    </svg>
+                  ),
+                },
+                {
+                  key: "calories",
+                  label: "Calories",
+                  icon: (
+                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                      <path d="M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.072-2.143-.224-4.054 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.153.433-2.294 1-3a2.5 2.5 0 0 0 2.5 2.5z" />
                     </svg>
                   ),
                 },
@@ -213,12 +192,12 @@ function App() {
                   ),
                 },
               ].map((item) => {
-                const isActive = (item.key === "bmi" && (activePage === "bmi" || activePage === "calories")) || activePage === item.key;
+                const isActive = activePage === item.key;
                 return (
                   <button
                     key={item.key}
                     className={`nav-btn ${isActive ? "active" : ""}`}
-                    onClick={() => setActivePage(item.key)}
+                    onClick={() => navigate(`/${item.key}`)}
                   >
                     <span className="nav-btn-icon">{item.icon}</span>
                     <span className="nav-btn-label">{item.label}</span>
@@ -269,31 +248,18 @@ function App() {
         </header>
 
         <main className="main-content-fluid">
-          {activePage === "dashboard" && (
-            <Dashboard user={user} onNavigate={setActivePage} showToast={showToast} />
-          )}
-          {activePage === "calories" && (
-            <Calories user={user} showToast={showToast} />
-          )}
-          {activePage === "workout" && (
-            <Workout showToast={showToast} />
-          )}
-          {activePage === "bmi" && (
-            <BMI user={user} showToast={showToast} />
-          )}
-          {activePage === "diet" && (
-            <Diet user={user} />
-          )}
-          {activePage === "gyms" && (
-            <Gyms user={user} showToast={showToast} />
-          )}
-          {activePage === "supplements" && (
-            <Supplements user={user} showToast={showToast} />
-          )}
-          {activePage === "profile" && (
-            <Profile user={user} onUpdateUser={handleUpdateUser} showToast={showToast} />
-          )}
-        </main>
+            <Routes>
+            <Route path="/dashboard" element={<Dashboard onNavigate={(page) => navigate(`/${page}`)} />} />
+            <Route path="/calories" element={<Calories />} />
+            <Route path="/workout" element={<Workout />} />
+            <Route path="/bmi" element={<BMI />} />
+            <Route path="/diet" element={<Diet />} />
+            <Route path="/gyms" element={<Gyms />} />
+            <Route path="/supplements" element={<Supplements />} />
+            <Route path="/profile" element={<Profile />} />
+            <Route path="*" element={<Navigate to="/dashboard" replace />} />
+          </Routes>
+          </main>
 
         <footer style={{
           textAlign: "center",
@@ -308,7 +274,7 @@ function App() {
         </footer>
       </div>
 
-      <ToastContainer toasts={toasts} onRemove={removeToast} />
+      <ToastContainer />
     </>
   );
 }
