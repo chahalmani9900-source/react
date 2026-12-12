@@ -30,3 +30,18 @@
 - We use Node.js's built-in test runner (`node:test`) and `assert`.
 - There are five tests covering API results, short searches, API errors, input validation and signup validation.
 - Run them using `npm test`.
+
+## 7. Code Splitting
+- In `App.jsx`, pages are loaded using `React.lazy()` instead of loading every page at the start.
+- `Suspense` shows “Loading page...” while a page is being downloaded.
+- This can make the initial application load smaller.
+
+## Quick Viva Answers
+- **Why use an API?** To get food information from an online database.
+- **Why use async/await?** Because API requests take time.
+- **Why debounce?** To avoid too many searches while typing.
+- **Why cancel a request?** So an old search does not waste time after the user changes the text.
+- **Why test?** To check that important functions give the expected result.
+- **Why lazy loading?** To load a page only when it is needed.
+
+GitHub work is intentionally left to the team. No CSS files were changed for these simplifications.
