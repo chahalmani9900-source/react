@@ -85,34 +85,34 @@ function Signup({ onSwitchToLogin, onBack }) {
 
         <form className="auth-form" onSubmit={handleSubmit}>
           <div className="form-group">
-            <label>Full Name <span style={{ color: "var(--accent-red)" }}>*</span></label>
-            <input type="text" value={name} onChange={(e) => setName(e.target.value)} placeholder="John Doe" />
+            <label htmlFor="signup-name">Full Name <span style={{ color: "var(--accent-red)" }}>*</span></label>
+            <input id="signup-name" name="name" type="text" value={name} onChange={(e) => setName(e.target.value)} placeholder="John Doe" autoComplete="name" required minLength={3} />
           </div>
 
           <div className="form-group">
-            <label>Email <span style={{ color: "var(--accent-red)" }}>*</span></label>
-            <input type="email" value={email} onChange={(e) => setEmail(e.target.value)} placeholder="john@example.com" />
+            <label htmlFor="signup-email">Email <span style={{ color: "var(--accent-red)" }}>*</span></label>
+            <input id="signup-email" name="email" type="email" value={email} onChange={(e) => setEmail(e.target.value)} placeholder="john@example.com" autoComplete="email" required />
           </div>
 
           <div className="form-row">
             <div className="form-group">
-              <label>Password <span style={{ color: "var(--accent-red)" }}>*</span></label>
-              <input type="password" value={password} onChange={(e) => setPassword(e.target.value)} placeholder="Min 6 chars" />
+              <label htmlFor="signup-password">Password <span style={{ color: "var(--accent-red)" }}>*</span></label>
+              <input id="signup-password" name="password" type="password" value={password} onChange={(e) => setPassword(e.target.value)} placeholder="Min 6 chars" autoComplete="new-password" required minLength={6} />
             </div>
             <div className="form-group">
-              <label>Confirm Password <span style={{ color: "var(--accent-red)" }}>*</span></label>
-              <input type="password" value={confirmPassword} onChange={(e) => setConfirmPassword(e.target.value)} placeholder="Repeat" />
+              <label htmlFor="signup-confirm-password">Confirm Password <span style={{ color: "var(--accent-red)" }}>*</span></label>
+              <input id="signup-confirm-password" name="confirmPassword" type="password" value={confirmPassword} onChange={(e) => setConfirmPassword(e.target.value)} placeholder="Repeat" autoComplete="new-password" required minLength={6} />
             </div>
           </div>
 
           <div className="form-row">
             <div className="form-group">
-              <label>Age</label>
-              <input type="number" value={age} onChange={(e) => setAge(e.target.value)} placeholder="25" min="10" max="100" />
+              <label htmlFor="signup-age">Age</label>
+              <input id="signup-age" name="age" type="number" value={age} onChange={(e) => setAge(e.target.value)} placeholder="25" min="10" max="100" required />
             </div>
             <div className="form-group">
-              <label>Gender</label>
-              <select value={gender} onChange={(e) => setGender(e.target.value)}>
+              <label htmlFor="signup-gender">Gender</label>
+              <select id="signup-gender" name="gender" value={gender} onChange={(e) => setGender(e.target.value)}>
                 <option value="male">Male</option>
                 <option value="female">Female</option>
                 <option value="other">Other</option>
@@ -122,18 +122,18 @@ function Signup({ onSwitchToLogin, onBack }) {
 
           <div className="form-row">
             <div className="form-group">
-              <label>Height (cm)</label>
-              <input type="number" value={height} onChange={(e) => setHeight(e.target.value)} placeholder="175" min="50" max="250" />
+              <label htmlFor="signup-height">Height (cm)</label>
+              <input id="signup-height" name="height" type="number" value={height} onChange={(e) => setHeight(e.target.value)} placeholder="175" min="50" max="250" required />
             </div>
             <div className="form-group">
-              <label>Weight (kg)</label>
-              <input type="number" value={weight} onChange={(e) => setWeight(e.target.value)} placeholder="70" min="20" max="300" />
+              <label htmlFor="signup-weight">Weight (kg)</label>
+              <input id="signup-weight" name="weight" type="number" value={weight} onChange={(e) => setWeight(e.target.value)} placeholder="70" min="20" max="300" required />
             </div>
           </div>
 
           <div className="form-group">
-            <label>Fitness Goal</label>
-            <select value={goal} onChange={(e) => setGoal(e.target.value)}>
+            <label htmlFor="signup-goal">Fitness Goal</label>
+            <select id="signup-goal" name="goal" value={goal} onChange={(e) => setGoal(e.target.value)}>
               <option value="general-fitness">General Fitness</option>
               <option value="weight-loss">Weight Loss</option>
               <option value="muscle-gain">Muscle Gain</option>
