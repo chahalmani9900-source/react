@@ -1,21 +1,21 @@
-import React, { useState, useEffect } from "react";
+import React, { useState, useEffect, lazy, Suspense } from "react";
 import { Navigate, Route, Routes, useLocation, useNavigate } from "react-router";
 import "./style.css";
 import healthHiveLogo from "./assets/healthhive-logo.jpg";
 
 import { ToastContainer } from "./components/Toast.jsx";
 
-import Home from "./pages/Home.jsx";
-import Login from "./pages/Login.jsx";
-import Signup from "./pages/Signup.jsx";
-import Dashboard from "./pages/Dashboard.jsx";
-import Calories from "./pages/Calories.jsx";
-import Workout from "./pages/Workout.jsx";
-import BMI from "./pages/BMI.jsx";
-import Diet from "./pages/Diet.jsx";
-import Gyms from "./pages/Gyms.jsx";
-import Supplements from "./pages/Supplements.jsx";
-import Profile from "./pages/Profile.jsx";
+const Home = lazy(() => import("./pages/Home.jsx"));
+const Login = lazy(() => import("./pages/Login.jsx"));
+const Signup = lazy(() => import("./pages/Signup.jsx"));
+const Dashboard = lazy(() => import("./pages/Dashboard.jsx"));
+const Calories = lazy(() => import("./pages/Calories.jsx"));
+const Workout = lazy(() => import("./pages/Workout.jsx"));
+const BMI = lazy(() => import("./pages/BMI.jsx"));
+const Diet = lazy(() => import("./pages/Diet.jsx"));
+const Gyms = lazy(() => import("./pages/Gyms.jsx"));
+const Supplements = lazy(() => import("./pages/Supplements.jsx"));
+const Profile = lazy(() => import("./pages/Profile.jsx"));
 
 import { useAppContext } from "./context/contextApi.jsx";
 import { useToast } from "./store/useToast.js";
@@ -49,6 +49,7 @@ function App() {
   if (!user) {
     return (
       <>
+        <Suspense fallback={<div role="status" style={{ padding: "24px", textAlign: "center" }}>Loading page...</div>}>
         <Routes>
           <Route
             path="/"
@@ -79,6 +80,7 @@ function App() {
           />
           <Route path="*" element={<Navigate to="/" replace />} />
         </Routes>
+        </Suspense>
         <ToastContainer />
       </>
     );
@@ -248,7 +250,8 @@ function App() {
         </header>
 
         <main className="main-content-fluid">
-            <Routes>
+          <Suspense fallback={<div role="status" style={{ padding: "24px", textAlign: "center" }}>Loading page...</div>}>
+          <Routes>
             <Route path="/dashboard" element={<Dashboard onNavigate={(page) => navigate(`/${page}`)} />} />
             <Route path="/calories" element={<Calories />} />
             <Route path="/workout" element={<Workout />} />
@@ -259,7 +262,8 @@ function App() {
             <Route path="/profile" element={<Profile />} />
             <Route path="*" element={<Navigate to="/dashboard" replace />} />
           </Routes>
-          </main>
+          </Suspense>
+        </main>
 
         <footer style={{
           textAlign: "center",
